@@ -1,4 +1,5 @@
 ﻿import * as Usuario from '../models/usuarioModel.js';
+import * as Projeto from '../models/projetoModel.js';
 import { erro } from '../utils/erro.js';
 
 export function listar() {
@@ -55,5 +56,10 @@ export function atualizar(id, dados) {
 
 export function remover(id) {
   buscarPorId(id);
+
+  if (Projeto.listar(Number(id)).length > 0) {
+    throw erro(409, 'Usuário possui projetos. Remova os projetos primeiro.');
+  }
+
   Usuario.remover(id);
 }
