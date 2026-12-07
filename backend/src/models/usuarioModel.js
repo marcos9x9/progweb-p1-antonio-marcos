@@ -1,49 +1,55 @@
-﻿let usuarios = [];
-let proximoId = 1;
+﻿import { db } from '../db.js';
 
 export function listar() {
-  return usuarios;
+  return db.prepare(`
+    SELECT id, nome, email
+    FROM usuarios
+    ORDER BY id
+  `).all();
 }
 
 export function buscarPorId(id) {
-  return usuarios.find(usuario => usuario.id === Number(id));
+  return db.prepare(`
+    SELECT id, nome, email
+    FROM usuarios
+    WHERE id = ?
+  `).get(Number(id));
 }
 
 export function buscarPorEmail(email) {
-  return usuarios.find(
-    usuario => usuario.email.toLowerCase() === email.toLowerCase()
-  );
+  return db.prepare(`
+    SELECT id, nome, email
+    FROM usuarios
+    WHERE email = ? COLLATE NOCASE
+  `).get(email);
 }
 
 export function inserir(dados) {
-  const usuario = {
-    id: proximoId++,
-    nome: dados.nome,
-    email: dados.email
-  };
+  const resultado = db.prepare(`
+    INSERT INTO usuarios (nome, email)
+    VALUES (?, ?)
+  `).run(dados.nome, dados.email);
 
-  usuarios.push(usuario);
-  return usuario;
+  return buscarPorId(Number(resultado.lastInsertRowid));
 }
 
 export function atualizar(id, dados) {
-  const usuario = buscarPorId(id);
+  const resultado = db.prepare(`
+    UPDATE usuarios
+    SET nome = ?, email = ?
+    WHERE id = ?
+  `).run(dados.nome, dados.email, Number(id));
 
-  if (!usuario) return null;
+  if (Number(resultado.changes) === 0) return null;
 
-  usuario.nome = dados.nome ?? usuario.nome;
-  usuario.email = dados.email ?? usuario.email;
-
-  return usuario;
+  return buscarPorId(id);
 }
 
 export function remover(id) {
-  const indice = usuarios.findIndex(
-    usuario => usuario.id === Number(id)
-  );
+  const resultado = db.prepare(`
+    DELETE FROM usuarios
+    WHERE id = ?
+  `).run(Number(id));
 
-  if (indice === -1) return false;
-
-  usuarios.splice(indice, 1);
-  return true;
+  return Number(resultado.changes) > 0;
 }
