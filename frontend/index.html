@@ -1,0 +1,161 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow | Gerenciamento de Projetos</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="bg-dark text-white py-4 mb-4">
+    <div class="container">
+      <h1 class="h3 mb-1">TaskFlow</h1>
+      <p class="mb-0 text-white-50">Gerenciamento de usuários e projetos</p>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    <div id="aviso" class="alert d-none" role="alert" aria-live="polite"></div>
+
+    <div class="row g-4">
+      <section class="col-lg-5" aria-labelledby="titulo-usuarios">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h2 id="titulo-usuarios" class="h4 mb-3">Usuários</h2>
+
+            <form id="form-usuario" class="mb-4">
+              <input type="hidden" name="id">
+
+              <div class="mb-3">
+                <label for="usuario-nome" class="form-label">Nome</label>
+                <input id="usuario-nome" name="nome" class="form-control"
+                  required maxlength="100">
+              </div>
+
+              <div class="mb-3">
+                <label for="usuario-email" class="form-label">E-mail</label>
+                <input id="usuario-email" name="email" type="email"
+                  class="form-control" required maxlength="150">
+              </div>
+
+              <div class="d-flex gap-2">
+                <button id="btn-salvar-usuario" class="btn btn-primary" type="submit">
+                  Cadastrar usuário
+                </button>
+                <button id="btn-cancelar-usuario" class="btn btn-outline-secondary"
+                  type="button" hidden>
+                  Cancelar
+                </button>
+              </div>
+            </form>
+
+            <hr>
+            <h3 class="h5 mb-3">Lista de usuários</h3>
+            <p id="estado-usuarios" class="text-secondary" aria-live="polite">
+              Carregando usuários...
+            </p>
+
+            <div class="table-responsive">
+              <table class="table table-striped table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-usuarios"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="col-lg-7" aria-labelledby="titulo-projetos">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h2 id="titulo-projetos" class="h4 mb-3">Projetos</h2>
+
+            <form id="form-projeto" class="mb-4">
+              <input type="hidden" name="id">
+
+              <div class="mb-3">
+                <label for="projeto-nome" class="form-label">Nome do projeto</label>
+                <input id="projeto-nome" name="nome" class="form-control"
+                  required maxlength="100">
+              </div>
+
+              <div class="mb-3">
+                <label for="projeto-descricao" class="form-label">Descrição</label>
+                <textarea id="projeto-descricao" name="descricao"
+                  class="form-control" rows="2"></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label for="projeto-usuario" class="form-label">
+                  Usuário responsável
+                </label>
+                <select id="projeto-usuario" name="usuarioId"
+                  class="form-select" required>
+                  <option value="">Carregando usuários...</option>
+                </select>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button id="btn-salvar-projeto" class="btn btn-primary" type="submit">
+                  Cadastrar projeto
+                </button>
+                <button id="btn-cancelar-projeto" class="btn btn-outline-secondary"
+                  type="button" hidden>
+                  Cancelar
+                </button>
+              </div>
+            </form>
+
+            <hr>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h3 class="h5 mb-0">Lista de projetos</h3>
+              <div>
+                <label for="filtro-projetos" class="form-label visually-hidden">
+                  Filtrar por usuário
+                </label>
+                <select id="filtro-projetos" class="form-select form-select-sm">
+                  <option value="">Todos os usuários</option>
+                </select>
+              </div>
+            </div>
+
+            <p id="estado-projetos" class="text-secondary" aria-live="polite">
+              Carregando projetos...
+            </p>
+
+            <div class="table-responsive">
+              <table class="table table-striped table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Projeto</th>
+                    <th>Descrição</th>
+                    <th>Responsável</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-projetos"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

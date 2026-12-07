@@ -1,0 +1,37 @@
+/* O Bootstrap faz quase tudo. Aqui ficam só os ajustes próprios. */
+
+/* A linha que está sendo editada fica destacada */
+tr.editando > td {
+  background-color: var(--bs-warning-bg-subtle);
+}
+
+/* Números alinhados em colunas (saldo, CPF) */
+.numero {
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+  background-color: #f5f6f8;
+}
+
+header {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.card {
+  border: 0;
+  border-radius: 12px;
+}
+
+.table {
+  font-size: 0.9rem;
+}
+
+.table th {
+  white-space: nowrap;
+}
+
+#estado-usuarios,
+#estado-projetos {
+  min-height: 24px;
+}

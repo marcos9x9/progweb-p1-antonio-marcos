@@ -1,4 +1,5 @@
-﻿import * as Usuario from '../models/usuarioModel.js';
+﻿
+import * as Usuario from '../models/usuarioModel.js';
 import { erro } from '../utils/erro.js';
 
 export function listar() {
